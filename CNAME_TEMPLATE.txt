@@ -1,0 +1,3 @@
+# Renomeie este arquivo para: CNAME
+# Coloque apenas UMA linha com o seu domínio, por exemplo:
+# reserva.seudominio.com

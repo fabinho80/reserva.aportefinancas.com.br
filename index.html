@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aporte Finanças — Reserva de Emergência</title>
+  <meta name="description" content="Calculadora e plano de aporte para Reserva de Emergência — Aporte Finanças" />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="assets/logo.png" alt="Aporte Finanças" />
+        <div class="brand-copy">
+          <div class="brand-title">Aporte Finanças</div>
+          <div class="brand-subtitle">Reserva de Emergência</div>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Navegação">
+        <button class="tab active" data-tab="calc" type="button">Calculadora</button>
+        <button class="tab" data-tab="plan" type="button">Plano de Aporte</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btnPdf" class="btn btn-ghost" type="button">Baixar PDF</button>
+        <button id="btnShare" class="btn btn-ghost" type="button">Copiar link</button>
+        <button id="btnReset" class="btn" type="button">Limpar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ========= TAB: CALCULADORA ========= -->
+    <section class="page active" id="page-calc" data-page="calc">
+      <div class="grid">
+        <section class="card">
+          <h2>1) Despesas mensais</h2>
+          <p class="muted">Preencha os valores para estimar seu custo mensal. O cálculo usa <strong>despesas essenciais</strong> como base.</p>
+
+          <div class="toggle-row">
+            <label class="switch">
+              <input id="includeLeisure" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+            <div>
+              <div class="toggle-title">Incluir lazer como essencial</div>
+              <div class="muted small">Útil quando sua renda é instável (parte do lazer é “vida real”).</div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="rent">Moradia (aluguel/financiamento)</label>
+              <input id="rent" inputmode="decimal" placeholder="0,00" />
+            </div>
+            <div class="field">
+              <label for="utilities">Contas (água/energia/gás)</label>
+              <input id="utilities" inputmode="decimal" placeholder="0,00" />
+            </div>
+            <div class="field">
+              <label for="internet">Internet/telefone</label>
+              <input id="internet" inputmode="decimal" placeholder="0,00" />
+            </div>
+            <div class="field">
+              <label for="transportEdu">Transporte + educação</label>
+              <input id="transportEdu" inputmode="decimal" placeholder="0,00" />
+            </div>
+            <div class="field">
+              <label for="groceries">Mercado/itens básicos</label>
+              <input id="groceries" inputmode="decimal" placeholder="0,00" />
+            </div>
+            <div class="field">
+              <label for="healthPlan">Saúde (plano/medicamentos)</label>
+              <input id="healthPlan" inputmode="decimal" placeholder="0,00" />
+            </div>
+            <div class="field">
+              <label for="leisure">Lazer</label>
+              <input id="leisure" inputmode="decimal" placeholder="0,00" />
+            </div>
+            <div class="field">
+              <label for="otherEssentials">Outros essenciais</label>
+              <input id="otherEssentials" inputmode="decimal" placeholder="0,00" />
+            </div>
+          </div>
+
+          <hr class="sep" />
+
+          <h2>2) Ajuste por risco (mais preciso)</h2>
+          <p class="muted">A regra “3–6 meses” é um ponto de partida. Aqui ajustamos meses por fatores que aumentam chance de choque e tempo de recuperação.</p>
+
+          <div class="two-col">
+            <div class="field">
+              <label>Idade</label>
+              <div class="chips" role="group" aria-label="Idade">
+                <button class="chip" data-group="age" data-value="0">Até 30</button>
+                <button class="chip" data-group="age" data-value="1">31–50</button>
+                <button class="chip" data-group="age" data-value="2">51+</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Dependentes</label>
+              <div class="chips" role="group" aria-label="Dependentes">
+                <button class="chip" data-group="deps" data-value="0">Nenhum</button>
+                <button class="chip" data-group="deps" data-value="1">Até 2</button>
+                <button class="chip" data-group="deps" data-value="2">3+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label>Estabilidade no emprego</label>
+              <div class="chips" role="group" aria-label="Estabilidade">
+                <button class="chip" data-group="job" data-value="0">Alta</button>
+                <button class="chip" data-group="job" data-value="1">Média</button>
+                <button class="chip" data-group="job" data-value="2">Baixa</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Setor de atuação</label>
+              <div class="chips" role="group" aria-label="Setor">
+                <button class="chip" data-group="sector" data-value="0">Estável</button>
+                <button class="chip" data-group="sector" data-value="1">Médio</button>
+                <button class="chip" data-group="sector" data-value="2">Instável</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label>Concorrência no mercado</label>
+              <div class="chips" role="group" aria-label="Concorrência">
+                <button class="chip" data-group="market" data-value="0">Baixa</button>
+                <button class="chip" data-group="market" data-value="1">Média</button>
+                <button class="chip" data-group="market" data-value="2">Alta</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Tipo de renda</label>
+              <div class="chips" role="group" aria-label="Renda">
+                <button class="chip" data-group="income" data-value="0">Salário estável</button>
+                <button class="chip" data-group="income" data-value="1">Variável</button>
+                <button class="chip" data-group="income" data-value="2">Autônomo/empresário</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label>Cobertura de saúde/seguro</label>
+              <div class="chips" role="group" aria-label="Seguro">
+                <button class="chip" data-group="ins" data-value="0">Boa</button>
+                <button class="chip" data-group="ins" data-value="1">Limitada</button>
+                <button class="chip" data-group="ins" data-value="2">Fraca/nenhuma</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Dívida cara (cartão/rotativo/cheque esp.)</label>
+              <div class="chips" role="group" aria-label="Dívida">
+                <button class="chip" data-group="debt" data-value="0">Não</button>
+                <button class="chip" data-group="debt" data-value="1">Um pouco</button>
+                <button class="chip" data-group="debt" data-value="2">Alta</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label>Acesso a crédito emergencial</label>
+              <div class="chips" role="group" aria-label="Crédito">
+                <button class="chip" data-group="credit" data-value="0">Bom</button>
+                <button class="chip" data-group="credit" data-value="1">Limitado</button>
+                <button class="chip" data-group="credit" data-value="2">Quase nenhum</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="maxMonths">Teto de meses</label>
+              <input id="maxMonths" type="range" min="6" max="18" step="1" value="12" />
+              <div class="range-row">
+                <span class="muted small">6</span>
+                <span class="pill"><span id="maxMonthsLabel">12</span> meses</span>
+                <span class="muted small">18</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            <strong>Modelo rápido:</strong> começamos com <strong>3 meses</strong> e adicionamos meses conforme a pontuação de risco. Ajustável no código.
+          </div>
+        </section>
+
+        <aside class="card sticky">
+          <h2>Resultado</h2>
+          <p class="muted">Atualiza automaticamente conforme você preenche.</p>
+
+          <div class="result-grid">
+            <div class="stat">
+              <div class="stat-label">Custo mensal essencial</div>
+              <div class="stat-value" id="essentialMonthly">R$ 0,00</div>
+              <div class="stat-sub" id="essentialHint">Base do cálculo.</div>
+            </div>
+
+            <div class="stat">
+              <div class="stat-label">Custo mensal total</div>
+              <div class="stat-value" id="totalMonthly">R$ 0,00</div>
+              <div class="stat-sub">Inclui lazer e extras.</div>
+            </div>
+
+            <div class="stat highlight">
+              <div class="stat-label">Meses recomendados</div>
+              <div class="stat-value" id="monthsRec">—</div>
+              <div class="stat-sub" id="monthsExpl">Preencha risco + despesas.</div>
+            </div>
+
+            <div class="stat highlight">
+              <div class="stat-label">Reserva recomendada</div>
+              <div class="stat-value" id="reserveRec">—</div>
+              <div class="stat-sub" id="reserveExpl">Essencial × meses.</div>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3>Meta inicial (colchão)</h3>
+            <p class="muted small" id="starterExpl">Uma meta inicial prática para emergências comuns.</p>
+            <div class="big" id="starterValue">—</div>
+          </div>
+
+          <div class="box warn" id="debtWarning" hidden>
+            <h3>Atenção: dívida cara</h3>
+            <p class="small">Se a dívida cara é “alta”, vale priorizar reduzir juros altos enquanto constrói uma reserva mínima.</p>
+          </div>
+
+          <div class="box">
+            <h3>Observação</h3>
+            <p class="small muted">
+              Conteúdo educacional (sem recomendação). Use como referência e ajuste à sua realidade.
+            </p>
+          </div>
+
+          <footer class="footer">
+            <p class="muted tiny">© Aporte Finanças — calculadora educacional.</p>
+          </footer>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========= TAB: PLANO DE APORTE ========= -->
+    <section class="page" id="page-plan" data-page="plan">
+      <div class="grid plan-grid">
+        <section class="card">
+          <h2>Plano de Aporte para chegar na reserva</h2>
+          <p class="muted">Defina quanto você já tem, em quanto tempo quer chegar e (opcional) uma rentabilidade mensal esperada.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="currentSaved">Quanto você já tem guardado (R$)</label>
+              <input id="currentSaved" inputmode="decimal" placeholder="0,00" />
+            </div>
+
+            <div class="field">
+              <label for="targetReserve">Meta de reserva (R$)</label>
+              <input id="targetReserve" inputmode="decimal" placeholder="0,00" />
+              <div class="muted small">Dica: use a “Reserva recomendada” da aba Calculadora.</div>
+            </div>
+
+            <div class="field">
+              <label for="targetMonths">Prazo para atingir a meta (meses)</label>
+              <input id="targetMonths" type="range" min="1" max="36" step="1" value="12" />
+              <div class="range-row">
+                <span class="muted small">1</span>
+                <span class="pill"><span id="targetMonthsLabel">12</span> meses</span>
+                <span class="muted small">36</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="monthlyRate">Rentabilidade esperada ao mês (opcional, %)</label>
+              <input id="monthlyRate" inputmode="decimal" placeholder="ex.: 0,8" />
+              <div class="muted small">Se não preencher, calculamos aporte linear (sem rendimento).</div>
+            </div>
+          </div>
+
+          <hr class="sep" />
+
+          <div class="note">
+            <strong>Fórmula:</strong> se houver rendimento, calculamos o aporte mensal necessário para que o valor futuro (aportes + saldo) atinja a meta:
+            <div class="muted small" style="margin-top:6px;">
+              <code>FV = PV(1+r)^n + PMT * (( (1+r)^n - 1 ) / r)</code>
+            </div>
+          </div>
+
+          <div class="box warn" id="planWarning" hidden>
+            <h3>Meta menor que o saldo atual</h3>
+            <p class="small">Você já atingiu a meta. Se quiser, ajuste uma meta maior ou reduza o prazo.</p>
+          </div>
+        </section>
+
+        <aside class="card sticky">
+          <h2>Resultado do plano</h2>
+          <p class="muted">Atualiza automaticamente.</p>
+
+          <div class="result-grid">
+            <div class="stat highlight">
+              <div class="stat-label">Aporte mensal sugerido</div>
+              <div class="stat-value" id="pmtValue">—</div>
+              <div class="stat-sub" id="pmtExpl">Preencha os campos.</div>
+            </div>
+
+            <div class="stat">
+              <div class="stat-label">Gap até a meta</div>
+              <div class="stat-value" id="gapValue">—</div>
+              <div class="stat-sub">Meta − saldo atual.</div>
+            </div>
+
+            <div class="stat">
+              <div class="stat-label">Projeção (valor futuro)</div>
+              <div class="stat-value" id="fvValue">—</div>
+              <div class="stat-sub">Com o aporte sugerido.</div>
+            </div>
+
+            <div class="stat">
+              <div class="stat-label">Taxa usada (ao mês)</div>
+              <div class="stat-value" id="rateUsed">—</div>
+              <div class="stat-sub">Se vazio, 0%.</div>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3>Checklist prático</h3>
+            <ul class="small muted">
+              <li>Priorize quitar dívida cara antes de alongar a reserva.</li>
+              <li>Deixe a reserva em liquidez diária e baixo risco (ex.: pós-fixado).</li>
+              <li>Separe a reserva dos investimentos de longo prazo.</li>
+            </ul>
+          </div>
+
+          <footer class="footer">
+            <p class="muted tiny">© Aporte Finanças — plano educacional.</p>
+          </footer>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
